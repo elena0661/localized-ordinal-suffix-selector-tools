@@ -41,3 +41,10 @@ An object mapping each supported tag to its rule. Each entry has `code`, `suffix
 ## Edge cases
 
 Zero, negative numbers, and non-integers are rejected rather than given a suffix. Ordinal suffixes are not defined for those inputs in any of the supported locales, and returning a plausible-looking suffix would hide a caller bug. If you need to format zero, handle it before calling this library.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
